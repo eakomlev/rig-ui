@@ -1,28 +1,32 @@
 # RIG UI
 
-Компактная библиотека компонентов React и TypeScript для операторских панелей. Темы используют CSS-переменные, приборы и тренды рисуются встроенным SVG. Демонстрационные данные генерируются локально.
+A compact React and TypeScript component library for operator panels. Themes are CSS variables. Gauges and trends are drawn with inline SVG. The demo generates its data locally. The live dashboard is at <https://eakomlev.github.io/rig-ui/>.
 
-## Запуск
+Requires React 18 or newer. React and React DOM stay in the host application.
 
-Для разработки используйте Node.js 22.12+ и npm.
+## Components
 
-~~~sh
-npm ci
-npm run storybook
-~~~
+| | | | |
+| --- | --- | --- | --- |
+| Alert | Button | Checkbox | DataTable |
+| Dialog | Gauge | LinearMeter | LinearProgress |
+| Metric | NumberField | Panel | RadioGroup |
+| Segmented | Select | Slider | Status |
+| Tabs | TextArea | TextField | ThemeProvider |
+| Toggle | TreeView | Trend | |
 
-В каталоге откройте **Dashboard → Pump station → Live**. В разделе **Components** у каждого компонента есть отдельная история. Тема переключается в панели Storybook, на дашборде также есть собственная кнопка. Команда `npm run dev` открывает дашборд через Vite.
+Each public component lives in `src/<Component>/` with `index.tsx` and `style.css` beside it.
 
-## Использование библиотеки
+## Install
 
-~~~sh
+```sh
 npm run build
 npm pack
-~~~
+```
 
-Установите созданный архив в React-приложении. Оберните корень интерфейса в `ThemeProvider`. При точечном импорте сборщик подключает CSS провайдера и выбранных компонентов.
+Install the produced archive in a React application, then wrap the interface in `ThemeProvider`. A direct import pulls in the provider CSS and the CSS of the components you use.
 
-~~~tsx
+```tsx
 import { ThemeProvider } from 'rig-ui/ThemeProvider';
 import { Metric } from 'rig-ui/Metric';
 import { Status } from 'rig-ui/Status';
@@ -30,22 +34,26 @@ import { Status } from 'rig-ui/Status';
 export function PressureReading() {
   return (
     <ThemeProvider mode="dark">
-      <Metric label="Discharge pressure" value="6.42" unit="bar"
-        detail={<Status tone="ok">Running</Status>} />
+      <Metric
+        label="Discharge pressure"
+        value="6.42"
+        unit="bar"
+        detail={<Status tone="ok">Running</Status>}
+      />
     </ThemeProvider>
   );
 }
-~~~
+```
 
-`ThemeProvider` принимает `mode="dark"` (по умолчанию) или `mode="light"`. Хук `useRigTheme()` возвращает текущий режим. Цветовые токены с префиксом `--rig-` можно переопределить в CSS. React и React DOM предоставляет приложение.
+Named imports from `rig-ui` work as well. `Theme` is kept as an alias of `ThemeProvider`, and `rig-ui/style.css` remains available.
 
-Каждый публичный компонент находится в `src/<Component>/`, рядом лежат `index.tsx` и `style.css`. Именованные импорты из `rig-ui` также доступны. Для совместимости сохранены имя `Theme` и общий файл `rig-ui/style.css`.
+## Theme
 
-## Пользовательские стили
+`ThemeProvider` accepts `mode="dark"` (the default) or `mode="light"`. `useRigTheme()` returns the current mode. Color tokens use the `--rig-` prefix and can be overridden in CSS.
 
-Настройки шрифта и палитры передаются через `theme`. Размер задаётся в CSS-пикселях, по умолчанию 14. Заголовки, подписи и показания масштабируются пропорционально. `fontFamily` применяется также к показаниям приборов. Чтобы задать им отдельный шрифт, укажите `monoFontFamily`.
+Font and palette settings go through `theme`. `fontSize` is in CSS pixels and defaults to 14. Headings, captions, and readings scale with it. `fontFamily` also applies to instrument readings. Set `monoFontFamily` when readings need their own face.
 
-~~~tsx
+```tsx
 import { ThemeProvider, type RigTheme } from 'rig-ui/ThemeProvider';
 
 const theme: RigTheme = {
@@ -59,16 +67,27 @@ const theme: RigTheme = {
 };
 
 <ThemeProvider mode="dark" theme={theme}><App /></ThemeProvider>
-~~~
+```
 
-Для каждого режима можно переопределить отдельные цвета: `bg`, `panel`, `raised`, `line`, `grid`, `text`, `muted`, `accent`, `ok`, `warn`, `danger`, `backdrop`. Примеры доступны в **Components → ThemeProvider → Custom Theme** и **Dashboard → Pump station → Custom Theme**.
+Each mode can override `bg`, `panel`, `raised`, `line`, `grid`, `text`, `muted`, `accent`, `ok`, `warn`, `danger`, and `backdrop`. See **Components → ThemeProvider → Custom Theme** and **Dashboard → Pump station → Custom Theme**.
 
-Все компоненты, включая `ThemeProvider`, принимают `className`. Класс добавляется на корневой элемент рядом с базовым классом компонента. Например, `<Panel className="station-controls" title="Контроллер">…</Panel>` создаёт секцию с классами `rig-panel station-controls`.
+Every component, including `ThemeProvider`, accepts `className`. The class is added on the root element next to the component’s base class. `<Panel className="station-controls" title="Controller">…</Panel>` renders a section with the classes `rig-panel station-controls`.
 
-У `TextField`, `NumberField`, `TextArea` и `Checkbox` переданный класс также сохраняется на вложенном поле для совместимости с существующими стилями.
+On `TextField`, `NumberField`, `TextArea`, and `Checkbox`, the class is also kept on the nested control so existing styles keep matching.
 
-## Симуляция
+## Development
 
-Одна выборка в секунду, история давления до двух минут и до 40 событий. В режиме Auto контроллер ведёт давление к применённой уставке, в Manual используется фиксированная рабочая точка. Остановку нужно подтвердить. Пауза Live sampling замораживает выборку. Команды оператора записываются в журнал.
+Node.js 22.12+ and npm.
 
-`npm run build-storybook` собирает статический каталог в `storybook-static/`.
+```sh
+npm ci
+npm run storybook
+```
+
+In the catalog, open **Dashboard → Pump station → Live**. Each component has its own story under **Components**. The theme switches from the Storybook toolbar, and the dashboard has its own control. `npm run dev` opens the dashboard through Vite.
+
+`npm run build-storybook` writes a static catalog to `storybook-static/`.
+
+## Demo
+
+The pump-station dashboard samples once a second, keeps up to two minutes of pressure history, and stores up to 40 events. In Auto the controller drives pressure toward the applied setpoint. In Manual it uses a fixed operating point. Stop requires confirmation. Pausing live sampling freezes the sample. Operator commands are written to the log. The interface is available in English, Russian, and German.
