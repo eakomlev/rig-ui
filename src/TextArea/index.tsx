@@ -3,6 +3,7 @@ import { useRigTheme } from '../ThemeProvider/context.js';
 import './style.css';
 import { Field, useFieldAttributes, type TextAreaProps } from '../internal/field.js';
 
+export type { TextAreaProps };
 export function TextArea({ label, hint, error, ...props }: TextAreaProps) {
   useRigTheme();
   const attributes = useFieldAttributes({ ...props, error, hint });

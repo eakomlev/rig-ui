@@ -4,7 +4,8 @@ import './style.css';
 import { useId, useRef, useEffect } from 'react';
 import type { ReactNode } from 'react';
 
-export function Dialog({ className, open, title, children, onClose }: { className?: string; open: boolean; title: string; children: ReactNode; onClose: () => void }) {
+export type DialogProps = { className?: string; open: boolean; title: string; children: ReactNode; onClose: () => void };
+export function Dialog({ className, open, title, children, onClose }: DialogProps) {
   useRigTheme();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();

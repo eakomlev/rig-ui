@@ -4,13 +4,13 @@ import './style.css';
 import { useRef, useState, type KeyboardEvent } from 'react';
 
 export type TreeNode = { id: string; label: string; children?: readonly TreeNode[] };
-type Props = {
+export type TreeViewProps = {
   className?: string; label: string; nodes: readonly TreeNode[];
   value: string; onChange: (id: string) => void; defaultExpanded?: readonly string[];
 };
 type Row = { node: TreeNode; level: number; parent?: string; position: number; siblings: number };
 
-export function TreeView({ className, label, nodes, value, onChange, defaultExpanded = [] }: Props) {
+export function TreeView({ className, label, nodes, value, onChange, defaultExpanded = [] }: TreeViewProps) {
   useRigTheme();
   const [expanded,setExpanded] = useState(()=>new Set(defaultExpanded));
   const [focused,setFocused] = useState(value);

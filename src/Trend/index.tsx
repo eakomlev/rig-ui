@@ -3,7 +3,8 @@ import { useRigTheme } from '../ThemeProvider/context.js';
 import './style.css';
 import { useId } from 'react';
 
-export function Trend({ className, samples, min, max, setpoint, unit, interval = 1, label, nowLabel = 'Now', secondLabel = 's', formatTick }: { className?: string; samples: readonly number[]; min: number; max: number; setpoint?: number; unit: string; interval?: number; label?: string; nowLabel?: string; secondLabel?: string; formatTick?: (value: number) => string }) {
+export type TrendProps = { className?: string; samples: readonly number[]; min: number; max: number; setpoint?: number; unit: string; interval?: number; label?: string; nowLabel?: string; secondLabel?: string; formatTick?: (value: number) => string };
+export function Trend({ className, samples, min, max, setpoint, unit, interval = 1, label, nowLabel = 'Now', secondLabel = 's', formatTick }: TrendProps) {
   useRigTheme();
   const fill = useId();
   const y = (v: number) => 100 - 100 * Math.max(0, Math.min(1,(v-min)/(max-min || 1)));

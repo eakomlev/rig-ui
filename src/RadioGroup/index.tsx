@@ -2,10 +2,11 @@ import { rootClass } from '../internal/className.js';
 import { useRigTheme } from '../ThemeProvider/context.js';
 import './style.css';
 import { useId } from 'react';
-type RadioGroupProps = {
+export type RadioOption = { value: string; label: string; disabled?: boolean };
+export type RadioGroupProps = {
   className?: string;
   label: string; name?: string; value?: string; defaultValue?: string;
-  options: readonly { value: string; label: string; disabled?: boolean }[];
+  options: readonly RadioOption[];
   required?: boolean; disabled?: boolean; onChange?: (value: string) => void;
 };
 

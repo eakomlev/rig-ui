@@ -3,7 +3,7 @@ import { useRigTheme } from '../ThemeProvider/context.js';
 import './style.css';
 import type { ReactNode } from 'react';
 
-type AlertProps = {
+export type AlertProps = {
   className?: string; title: string; children?: ReactNode; action?: ReactNode;
   severity?: 'info' | 'success' | 'warning' | 'error';
 };

@@ -3,11 +3,12 @@ import { useRigTheme } from '../ThemeProvider/context.js';
 import './style.css';
 import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
 
-type Props = {
+export type TabItem = { value: string; label: string; content: ReactNode };
+export type TabsProps = {
   className?: string; label: string; value: string; onChange: (value: string) => void;
-  items: readonly { value: string; label: string; content: ReactNode }[];
+  items: readonly TabItem[];
 };
-export function Tabs({ className, label, items, value, onChange }: Props) {
+export function Tabs({ className, label, items, value, onChange }: TabsProps) {
   useRigTheme();
   const prefix = useId();
   const list = useRef<HTMLDivElement>(null);
