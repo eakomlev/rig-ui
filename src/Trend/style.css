@@ -1,0 +1,38 @@
+.rig-trend {
+  display: grid;
+  grid-template-columns: 30px 1fr;
+  grid-template-rows: minmax(135px,1fr) auto;
+  gap: 7px 8px;
+  margin: 12px 17px 15px;
+  font: calc(10px * var(--rig-font-scale)) var(--rig-mono-family);
+  color: var(--rig-muted);
+}
+
+.rig-axis,
+.rig-time {
+  display: flex;
+  justify-content: space-between;
+}
+
+.rig-axis {
+  flex-direction: column;
+  text-align: right;
+}
+
+.rig-time {
+  grid-column: 2;
+}
+
+.rig-plot {
+  position: relative;
+  border: 1px solid var(--rig-grid);
+  background-image: linear-gradient(to top,var(--rig-grid) 1px,transparent 1px),linear-gradient(to left,var(--rig-grid) 1px,transparent 1px);
+  background-size: 100% 25%,12.5% 100%;
+}
+
+.rig-plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}

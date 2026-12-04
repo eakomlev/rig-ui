@@ -1,0 +1,17 @@
+.rig-checkbox:has(:disabled) {
+  opacity: .55;
+}
+
+.rig-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.rig-checkbox input {
+  accent-color: var(--rig-accent);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}

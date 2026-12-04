@@ -1,0 +1,5 @@
+.rig-alert { --alert-color: var(--rig-accent); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.75em; padding:.65em 1em; background:var(--rig-raised); border-inline-start:3px solid var(--alert-color); }
+.rig-alert strong { color:var(--alert-color); }
+.rig-alert[data-severity=warning] { --alert-color:var(--rig-warn); }
+.rig-alert[data-severity=error] { --alert-color:var(--rig-danger); }
+.rig-alert[data-severity=success] { --alert-color:var(--rig-ok); }

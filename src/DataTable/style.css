@@ -1,0 +1,34 @@
+.rig-table th {
+  margin: 0;
+  font: 600 calc(11px * var(--rig-font-scale))/1.5 var(--rig-mono-family);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--rig-muted);
+}
+
+.rig-scroll {
+  overflow-x: auto;
+}
+
+.rig-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: calc(13px * var(--rig-font-scale));
+}
+
+.rig-table th,
+.rig-table td {
+  text-align: left;
+  padding: 9px 16px;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--rig-grid);
+}
+
+.rig-table th {
+  font-size: calc(10px * var(--rig-font-scale));
+  background: var(--rig-bg);
+}
+
+.rig-table tr:last-child td {
+  border: 0;
+}

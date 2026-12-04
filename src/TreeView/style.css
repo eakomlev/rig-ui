@@ -1,0 +1,5 @@
+.rig-tree [role=treeitem] { display:flex; align-items:center; gap:.3em; padding:.25em .6em; cursor:pointer; }
+.rig-tree [role=treeitem]:hover { background:var(--rig-raised); }
+.rig-tree [role=treeitem][aria-selected=true] { color:var(--rig-accent); background:var(--rig-raised); }
+.rig-tree [role=treeitem]:focus-visible { outline-offset:-2px; }
+.rig-tree [role=treeitem] > span { display:inline-grid; place-items:center; min-width:1.6em; min-height:1.6em; color:var(--rig-muted); }

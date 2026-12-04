@@ -1,0 +1,43 @@
+.rig-metric {
+  border: 1px solid var(--rig-line);
+  border-radius: 5px;
+  background: var(--rig-panel);
+  min-width: 0;
+}
+
+.rig-metric {
+  padding: 16px 18px 12px;
+}
+
+.rig-metric h3 {
+  margin: 0;
+  font: 600 calc(11px * var(--rig-font-scale))/1.5 var(--rig-mono-family);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  color: var(--rig-muted);
+}
+
+.rig-reading {
+  margin: 5px 0;
+  font: 500 calc(clamp(26px,3vw,42px) * var(--rig-font-scale))/1.2 var(--rig-mono-family);
+  letter-spacing: -.055em;
+}
+
+.rig-reading small {
+  color: var(--rig-muted);
+  font: 500 calc(15px * var(--rig-font-scale)) var(--rig-mono-family);
+  letter-spacing: 0;
+}
+
+.rig-metric-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rig-metric-foot {
+  font-size: calc(11px * var(--rig-font-scale));
+  color: var(--rig-muted);
+  min-height: 20px;
+}

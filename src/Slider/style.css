@@ -1,0 +1,22 @@
+.rig-slider>span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rig-slider {
+  display: grid;
+  gap: 5px;
+}
+
+.rig-slider output {
+  font-family: var(--rig-mono-family);
+  color: var(--rig-accent);
+}
+
+.rig-slider input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--rig-accent);
+}

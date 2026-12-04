@@ -1,0 +1,27 @@
+.rig-gauge {
+  margin: 0;
+  text-align: center;
+}
+
+.rig-gauge svg {
+  width: 100%;
+  max-width: 160px;
+}
+
+.rig-gauge path {
+  fill: none;
+  stroke: var(--rig-line);
+  stroke-width: 7;
+}
+
+.rig-gauge path+path {
+  stroke: var(--rig-accent);
+}
+
+.rig-gauge figcaption {
+  color: var(--rig-muted);
+}
+
+.rig-gauge b {
+  color: var(--rig-text);
+}

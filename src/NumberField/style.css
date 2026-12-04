@@ -1,0 +1,31 @@
+.rig-number-field {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.rig-number-field input {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--rig-text);
+  background: var(--rig-bg);
+  border: 1px solid var(--rig-line);
+  border-radius: 4px;
+}
+
+.rig-number-field small {
+  color: var(--rig-muted);
+}
+
+.rig-number-field [aria-invalid=true] {
+  border-color: var(--rig-danger);
+}
+
+.rig-number-field small[data-error=true] {
+  color: var(--rig-danger);
+}
+
+.rig-number-field :disabled {
+  opacity: .55;
+}

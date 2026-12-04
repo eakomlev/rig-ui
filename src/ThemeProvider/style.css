@@ -1,0 +1,60 @@
+.rig {
+  --rig-font-scale: 1;
+  --rig-font-family: Inter,"Segoe UI",Arial,sans-serif;
+  --rig-mono-family: Consolas,monospace;
+  --rig-backdrop: #080c0ec9;
+  --rig-bg: #101415;
+  --rig-panel: #171c1e;
+  --rig-raised: #202729;
+  --rig-line: #343d40;
+  --rig-grid: #2c3537;
+  --rig-text: #edf1ef;
+  --rig-muted: #9cacae;
+  --rig-accent: #53d9ce;
+  --rig-ok: #94dd9d;
+  --rig-warn: #e7b369;
+  --rig-danger: #e19892;
+  color-scheme: dark;
+  color: var(--rig-text);
+  background: var(--rig-bg);
+  font: calc(14px * var(--rig-font-scale))/1.45 var(--rig-font-family);
+  font-variant-numeric: tabular-nums;
+}
+
+.rig[data-theme=light] {
+  --rig-bg: #f0f3f2;
+  --rig-panel: #fff;
+  --rig-raised: #e7edeb;
+  --rig-line: #c2cecb;
+  --rig-grid: #dae2df;
+  --rig-text: #152423;
+  --rig-muted: #50625e;
+  --rig-accent: #007e74;
+  --rig-ok: #247838;
+  --rig-warn: #955a04;
+  --rig-danger: #af4035;
+  color-scheme: light;
+}
+
+.rig *,
+.rig *::before,
+.rig *::after {
+  box-sizing: border-box;
+}
+
+.rig :focus-visible {
+  outline: 2px solid var(--rig-accent);
+  outline-offset: 3px;
+}
+
+.rig button,
+.rig input,
+.rig select {
+  font: inherit;
+}
+
+.rig button,
+.rig select,
+.rig input[type=range] {
+  cursor: pointer;
+}

@@ -1,0 +1,23 @@
+.rig-panel {
+  border: 1px solid var(--rig-line);
+  border-radius: 5px;
+  background: var(--rig-panel);
+  min-width: 0;
+}
+
+.rig-panel>header {
+  padding: 13px 17px;
+  border-bottom: 1px solid var(--rig-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.rig-panel h2 {
+  margin: 0;
+  font-size: calc(16px * var(--rig-font-scale));
+  letter-spacing: -.02em;
+  font-weight: 620;
+}

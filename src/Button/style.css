@@ -1,0 +1,27 @@
+.rig-button {
+  border: 1px solid var(--rig-line);
+  border-radius: 4px;
+  background: var(--rig-panel);
+  color: var(--rig-text);
+  padding: 7px 13px;
+  font-weight: 550;
+}
+
+.rig-button:not(:disabled):hover {
+  background: var(--rig-raised);
+  border-color: var(--rig-muted);
+}
+
+.rig-button[data-variant=primary] {
+  background: var(--rig-accent);
+  color: var(--rig-bg);
+}
+
+.rig-button[data-variant=danger] {
+  color: var(--rig-danger);
+}
+
+.rig-button:disabled {
+  opacity: .45;
+  cursor: default;
+}

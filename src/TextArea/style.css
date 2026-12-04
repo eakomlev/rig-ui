@@ -1,0 +1,35 @@
+.rig-text-area {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.rig-text-area textarea {
+  width: 100%;
+  padding: 7px 10px;
+  font: inherit;
+  color: var(--rig-text);
+  background: var(--rig-bg);
+  border: 1px solid var(--rig-line);
+  border-radius: 4px;
+}
+
+.rig-text-area textarea {
+  resize: vertical;
+}
+
+.rig-text-area small {
+  color: var(--rig-muted);
+}
+
+.rig-text-area [aria-invalid=true] {
+  border-color: var(--rig-danger);
+}
+
+.rig-text-area small[data-error=true] {
+  color: var(--rig-danger);
+}
+
+.rig-text-area :disabled {
+  opacity: .55;
+}

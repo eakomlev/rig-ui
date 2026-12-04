@@ -1,0 +1,13 @@
+.rig-select {
+  border: 1px solid var(--rig-line);
+  border-radius: 4px;
+  background: var(--rig-panel);
+  color: var(--rig-text);
+  padding: 7px 13px;
+  font-weight: 550;
+}
+
+.rig-select:hover {
+  background: var(--rig-raised);
+  border-color: var(--rig-muted);
+}

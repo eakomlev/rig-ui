@@ -1,0 +1,31 @@
+.rig-radio-option:has(:disabled) {
+  opacity: .55;
+}
+
+.rig-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.rig-radio-group legend {
+  padding: 0;
+  margin-bottom: 5px;
+}
+
+.rig-radio-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.rig-radio-option input {
+  accent-color: var(--rig-accent);
+  margin: 0;
+  width: 16px;
+  height: 16px;
+}

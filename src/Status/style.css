@@ -1,0 +1,29 @@
+.rig-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 600 calc(11px * var(--rig-font-scale))/1.4 var(--rig-mono-family);
+  text-transform: uppercase;
+  letter-spacing: .045em;
+  color: var(--rig-ok);
+  white-space: nowrap;
+}
+
+.rig-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.rig-status[data-tone=warn] {
+  color: var(--rig-warn);
+}
+
+.rig-status[data-tone=info] {
+  color: var(--rig-accent);
+}
+
+.rig-status[data-tone=idle] {
+  color: var(--rig-muted);
+}

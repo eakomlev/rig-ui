@@ -1,0 +1,42 @@
+.rig-toggle {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.rig-toggle input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.rig-toggle span {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 12px;
+  width: 30px;
+  height: 17px;
+  padding: 3px;
+  background: var(--rig-muted);
+}
+
+.rig-toggle span::after {
+  content: "";
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rig-bg);
+}
+
+.rig-toggle input:checked+span {
+  background: var(--rig-accent);
+  justify-content: flex-end;
+}
+
+.rig-toggle input:focus-visible+span {
+  outline: 2px solid var(--rig-accent);
+  outline-offset: 3px;
+}

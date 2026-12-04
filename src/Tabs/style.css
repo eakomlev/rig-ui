@@ -1,0 +1,4 @@
+.rig-tabs > [role=tablist] { display:flex; overflow-x:auto; gap:.25em; border-bottom:1px solid var(--rig-line); }
+.rig-tabs [role=tab] { border:0; border-bottom:2px solid transparent; background:transparent; color:var(--rig-muted); padding:.55em .9em; }
+.rig-tabs [role=tab][aria-selected=true] { border-bottom-color:var(--rig-accent); color:var(--rig-text); }
+.rig-tabs [role=tab]:focus-visible { outline-offset:-3px; }
