@@ -45,9 +45,27 @@ jobs:
           fi
           echo "version=$(node -p "require('./package.json').version")" >> "$GITHUB_OUTPUT"
       - run: npm run build
-      - run: npm publish --provenance --access public
-        env:
+      - run: npm install -g npm@11
+      - env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -o pipefail
+          npm stage publish --provenance --access public | tee stage.txt
+          {
+            echo "### Staged rig-ui@$VERSION"
+            echo
+            echo "The version is not on the registry until you approve it locally:"
+            echo
+            echo '```sh'
+            echo "npm stage list rig-ui"
+            echo "npm stage approve <stage-id>"
+            echo '```'
+            echo
+            echo '```'
+            cat stage.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - env:
           VERSION: ${{ steps.version.outputs.version }}
           CHANGED: ${{ steps.version.outputs.changed }}
