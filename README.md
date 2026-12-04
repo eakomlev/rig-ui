@@ -1,6 +1,6 @@
 # RIG UI
 
-A compact React and TypeScript component library for operator panels. Themes are CSS variables. Gauges and trends are drawn with inline SVG. The demo generates its data locally. The live dashboard is at <https://eakomlev.github.io/rig-ui/>.
+A compact React and TypeScript component library for operator panels. Themes are CSS variables. Gauges and trends are drawn with inline SVG. The demo generates its data locally. The live dashboard is at <a href="https://eakomlev.github.io/rig-ui/" target="_blank" rel="noopener noreferrer">eakomlev.github.io/rig-ui</a>.
 
 Requires React 18 or newer. React and React DOM stay in the host application.
 
